@@ -1,10 +1,10 @@
 const mongoose = require('mongoose');
+mongoose.pluralize(null); // Must match app.js collection naming
 const bcrypt = require('bcryptjs');
 const { User } = require('./models/user');
 require('dotenv').config();
 
 const connectionString = process.env.CONNECTION_STRING || 'mongodb://127.0.0.1:27017/';
-
 mongoose.connect(connectionString, {
     dbName: 'Hospital_App'
 }).then(async () => {
@@ -15,7 +15,6 @@ mongoose.connect(connectionString, {
         console.log('Admin user already exists!');
         process.exit(0);
     }
-
     const adminUser = new User({
         name: 'Super Admin',
         email: 'admin@gmail.com',
@@ -23,9 +22,8 @@ mongoose.connect(connectionString, {
         phone: '0000000000',
         role: 'Admin',
         city: 'System',
-        status: 'Approved' 
+        status: 'Approved'
     });
-
     await adminUser.save();
     console.log('-----------------------------------');
     console.log('Admin user successfully created!');

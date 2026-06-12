@@ -10,23 +10,23 @@ import "./css/magnific-popup.css";
 import "./css/style.css";
 import imgfolder from "./img/login.png";
 import { useCookies } from 'react-cookie';
+
 const Login = () => {
   const [email, setEmail] = useState('');
-  const [cookies, setCookie] = useCookies(['email']); // Use cookies to store the email
+  const [cookies, setCookie] = useCookies(['email']);
   const [password, setPassword] = useState('');
-
   const [error, setError] = useState('');
-  const [loading, setLoading] = useState(false); // Add loading state
+  const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   const role = decodeURIComponent(document.cookie.replace(/(?:(?:^|.*;\s*)role\s*=\s*([^;]*).*$)|^.*$/, '$1'));
 
   const handleLogin = async (e) => {
     e.preventDefault();
-    setLoading(true); // Start loading
+    setLoading(true);
 
     if (!email || !password) {
       setError('Please fill in all fields.');
-      setLoading(false); // Stop loading
+      setLoading(false);
       return;
     }
 
@@ -42,8 +42,7 @@ const Login = () => {
 
         // Validate that the returned role matches the expected role from cookie
         if (role && actualRole !== role) {
-          const expectedRoleLabel = role || 'the selected';
-          setError(`Access denied. This login is for ${expectedRoleLabel} only. Please use the ${expectedRoleLabel} login option.`);
+          setError(`Access denied. This login is for ${role} only. Please use the ${role} login option.`);
           setLoading(false);
           return;
         }
@@ -54,6 +53,9 @@ const Login = () => {
 
         // Navigate based on role
         switch (actualRole) {
+          case 'Admin':
+            navigate('/admin_home');
+            break;
           case 'Hospital':
             setCookie('hospitalemail', email, { path: '/', sameSite: 'strict' });
             navigate('/hospital_home');
@@ -73,17 +75,16 @@ const Login = () => {
       if (error.response && error.response.data && error.response.data.error) {
         setError(error.response.data.error);
       } else {
-        setError('Login failed. Please check your credentials.');
+        setError('Login Unsuccessful!');
       }
     } finally {
-      setLoading(false); // Stop loading
+      setLoading(false);
     }
   };
 
   return (
     <div>
       <title>Hospital Booking App</title>
-
       <div className="login-wrapper d-flex align-items-center justify-content-center text-center">
         <div className="background-shape"></div>
         <div className="container">
@@ -124,8 +125,6 @@ const Login = () => {
                     />
                   </div>
 
-
-
                   <button className="btn btn-warning btn-lg w-100" type="submit" disabled={loading}>
                     {loading ? 'Logging in...' : 'Log In'}
                   </button>
@@ -136,7 +135,7 @@ const Login = () => {
 
               <div className="login-meta-data">
                 <a className="forgot-password d-block mt-3 mb-1" href="/reset_password">Forgot Password?</a>
-                <p className="mb-0"> <Link to="/" className="ms-1">Back Home</Link></p>
+                <p className="mb-0"><Link to="/" className="ms-1">Back Home</Link></p>
               </div>
             </div>
           </div>

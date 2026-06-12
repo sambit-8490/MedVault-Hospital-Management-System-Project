@@ -6,7 +6,7 @@ dist/
 build/
 
 # Environment Variables
-.env*
+# .env*
 
 # Project Specific
 Backend/public/uploads/*
